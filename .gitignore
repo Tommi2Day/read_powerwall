@@ -1,0 +1,16 @@
+.iws
+.idea/
+.vscode/
+
+# for goreleaser
+testdata/
+dist/
+vendor/
+test.xml
+lint.xml
+scratch/
+```
+
+# local config with credentials
+/read_powerwall.yml
+/read_powerwall.yaml

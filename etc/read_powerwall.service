@@ -1,0 +1,18 @@
+[Unit]
+Description=Tesla Powerwall Reader
+After=syslog.target
+
+[Service]
+Type=simple
+User=root
+Group=root
+WorkingDirectory=/tmp
+ExecStart=/usr/bin/read_powerwall -C /etc/read_powerwall/read_powerwall.yml
+SyslogIdentifier=read_powerwall
+StandardOutput=syslog
+StandardError=syslog
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

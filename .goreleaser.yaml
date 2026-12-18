@@ -1,0 +1,101 @@
+---
+project_name: read_powerwall
+version: 2
+builds:
+  - env:
+      - CGO_ENABLED=0
+    targets:
+      - linux_amd64
+      - linux_arm
+      - linux_arm64
+      - windows_amd64
+      - darwin_amd64
+      - darwin_arm64
+
+    ldflags:
+      - -s -w
+      - -X github.com/tommi2day/read_powerwall/cmd.Version={{.Version}}
+      - -X github.com/tommi2day/read_powerwall/cmd.Commit={{.ShortCommit}}
+      - -X github.com/tommi2day/read_powerwall/cmd.Date={{ time "2006-01-02" }}
+      - -X github.com/tommi2day/read_powerwall/cmd.Name={{.ProjectName}}
+
+changelog:
+  use: git
+  filters:
+    exclude:
+      - '^Merge branch'
+  groups:
+    - title: Features
+      regexp: "^.*feat[(\\w)]*:+.*$"
+      order: 0
+    - title: 'Bug fixes'
+      regexp: "^.*fix[(\\w)]*:+.*$"
+      order: 1
+    - title: 'Refactoring'
+      regexp: "^.*refactor[(\\w)]*:+.*$"
+      order: 2
+    - title: Others
+      order: 999
+
+checksum:
+  name_template: 'checksums.txt'
+
+snapshot:
+  version_template: "{{ incpatch .Version }}-beta"
+
+archives:
+  - id: archive
+    formats: tar.gz
+    format_overrides:
+      - goos: windows
+        formats: zip
+    strip_binary_directory: true
+    files:
+        - "*.md"
+        - LICENSE
+        - src: etc/read_powerwall_config.yml
+          dst: etc/read_powerwall.yml
+
+nfpms:
+  -
+    id: packages
+    # dont use {{ .ProjectName }} here :(
+    package_name: read_powerwall
+    file_name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+    # builds:
+    license: GPL-3
+    bindir: /usr/bin
+    vendor: Tommi2Day
+    maintainer: "Tommi2Day <tommi2day@github.com>"
+    description: |-
+     read_powerwall is a small tool to read the Tesla Powerwall 2 data and publish it via MQTT to a broker or to VictoriaMetrics.
+    formats:
+      - rpm
+      - deb
+      - apk
+    # dependencies:
+    provides:
+      # dont use {{ .ProjectName }} here :(
+      - read_powerwall
+    contents:
+      - src: "*.md"
+        dst: /usr/share/doc/{{ .ProjectName }}/
+      - src: LICENSE
+        dst: /usr/share/doc/{{ .ProjectName }}/
+      - src: etc/*
+        dst: /usr/share/doc/{{ .ProjectName }}/
+      - src: etc/read_powerwall_config.yml
+        dst: /etc/read_powerwall/read_powerwall.yml
+        type: config|noreplace
+        file_info:
+          mode: 0600
+
+release:
+  github:
+    owner: tommi2day
+    name: read_powerwall
+  replace_existing_draft: true
+  draft: true
+  header: |
+    ## read_powerwall Release {{ .Tag }} ({{ time "2006-01-02" }})
+  target_commitish: '{{ .Commit }}'

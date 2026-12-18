@@ -1,0 +1,27 @@
+# Copy this example, replace the placeholders, and restrict access to the file.
+tesla:
+  gwhost: "<gateway-host-or-url>"
+  gwemail: "<gateway-email>"
+  gwpass: "<gateway-password>"
+Refresh: 15 # Required polling interval in seconds; must be nonnegative.
+log_level: error
+
+# Optional: remove this section or set it to null to disable MQTT publishing.
+mqtt:
+  mqtthost: "<mqtt-host>"
+  mqttport: 1883
+  mqtttopic: "TESLA-PWGW/status"
+  # Set both credentials to enable broker authentication; otherwise leave empty.
+  mqttuser: ""
+  mqttpass: ""
+
+# Optional: remove this section or set it to null to disable VictoriaMetrics.
+victoriametrics:
+  url: "http://<victoriametrics-host>:8428"
+  measurement: "Tesla"
+  job: "dataload"
+  instance: "<instance-name>"
+  timeout: 5
+  # Set both credentials to enable HTTP Basic authentication; otherwise leave empty.
+  user: ""
+  password: ""

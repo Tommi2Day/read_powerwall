@@ -1,0 +1,13 @@
+/var/log/read_powerwall.log
+{
+	rotate 1
+        weekly
+        missingok
+        notifempty
+        #delaycompress
+        compress
+        postrotate
+                invoke-rc.d rsyslog rotate > /dev/null
+        endscript
+}
+
