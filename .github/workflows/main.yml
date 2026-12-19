@@ -5,6 +5,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write # octocov commits the coverage badge
+      actions: read # octocov measures the test execution time
     steps:
       - uses: actions/checkout@v7
       - name: Set up Go
