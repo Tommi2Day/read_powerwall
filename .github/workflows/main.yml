@@ -15,10 +15,8 @@ jobs:
           go mod vendor
       - name: Test
         run: go test -v ./...  -coverprofile=coverage.txt -covermode=atomic
-      - name: Upload coverage reports to Codecov
-        uses: codecov/codecov-action@v7
-        env:
-          CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
+      - name: Report coverage
+        uses: k1LoW/octocov-action@v1
 
   lint:
     runs-on: "ubuntu-latest"

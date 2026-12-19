@@ -1,0 +1,10 @@
+# coverage report of the CI run, see https://github.com/k1LoW/octocov
+coverage:
+  paths:
+    - coverage.txt
+  exclude:
+    - main.go
+    - test/**
+  acceptable: 30%
+summary:
+  if: true

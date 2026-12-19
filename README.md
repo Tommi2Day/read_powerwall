@@ -3,7 +3,6 @@
 Poll a Tesla Powerwall gateway and optionally publish readings to MQTT and VictoriaMetrics.
 
 [![CI](https://github.com/Tommi2Day/read_powerwall/actions/workflows/main.yml/badge.svg)](https://github.com/Tommi2Day/read_powerwall/actions/workflows/main.yml)
-[![codecov](https://codecov.io/gh/Tommi2Day/read_powerwall/branch/main/graph/badge.svg)](https://codecov.io/gh/Tommi2Day/read_powerwall)
 ![GitHub release (latest SemVer)](https://img.shields.io/github/v/release/tommi2day/read_powerwall)
 
 ## Setup

@@ -4,6 +4,7 @@
 ### Changed
 - update GitHub Actions to their latest versions and golangci-lint to v2.16.0
 - add monthly Dependabot updates for GitHub Actions and Go modules
+- replace Codecov with octocov for the coverage report
 
 ## [v1.0.0 - 2026-12-18]
 initial release
