@@ -6,5 +6,10 @@ coverage:
     - main.go
     - test/**
   acceptable: 30%
+  badge:
+    path: docs/coverage.svg
 summary:
   if: true
+# commit the updated badge
+push:
+  if: is_default_branch
