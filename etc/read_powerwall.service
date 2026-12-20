@@ -11,6 +11,8 @@ ExecStart=/usr/bin/read_powerwall -C /etc/read_powerwall/read_powerwall.yml
 SyslogIdentifier=read_powerwall
 StandardOutput=syslog
 StandardError=syslog
+# StandardOutput=append:/var/log/read_powerwall.log
+# StandardError=append:/var/log/read_powerwall.log
 Restart=always
 RestartSec=3
 
