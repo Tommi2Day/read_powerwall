@@ -53,6 +53,7 @@ archives:
     files:
         - "*.md"
         - LICENSE
+        - grafana/*.json
         - src: etc/read_powerwall_config.yml
           dst: etc/read_powerwall.yml
 
@@ -83,6 +84,8 @@ nfpms:
       - src: LICENSE
         dst: /usr/share/doc/{{ .ProjectName }}/
       - src: etc/*
+        dst: /usr/share/doc/{{ .ProjectName }}/
+      - src: grafana/*.json
         dst: /usr/share/doc/{{ .ProjectName }}/
       - src: etc/read_powerwall_config.yml
         dst: /etc/read_powerwall/read_powerwall.yml

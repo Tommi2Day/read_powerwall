@@ -132,6 +132,32 @@ read_powerwall version not set (snapshot - undefined)
 
 Release builds can inject metadata using the `github.com/tommi2day/read_powerwall/cmd.Name`, `github.com/tommi2day/read_powerwall/cmd.Version`, `github.com/tommi2day/read_powerwall/cmd.Commit`, and `github.com/tommi2day/read_powerwall/cmd.Date` linker variables.
 
+## Grafana dashboard
+
+[`grafana/read_powerwall_dashboard.json`](grafana/read_powerwall_dashboard.json) shows the data stored in VictoriaMetrics. The screenshot uses synthetic demo data.
+
+1. In Grafana add a data source of type **Prometheus** with the VictoriaMetrics URL, e.g. `http://victoriametrics:8428`.
+2. Open **Dashboards → New → Import**, upload the JSON file and pick a folder.
+3. Select data source, job and instance at the top of the dashboard.
+
+DEB, RPM, and APK packages install the file to `/usr/share/doc/read_powerwall/`; the tar.gz and zip archives contain it too.
+
+![Current values, power and charge history, energy totals and energy per day](docs/images/dashboard.png)
+
+| Section | Content |
+| --- | --- |
+| **Now** | Solar, house consumption, grid and Powerwall power, battery charge |
+| **History** | Power of solar, house, grid and Powerwall; battery charge |
+| **Energy** | Solar produced, consumed, grid import and feed-in, charged and discharged energy, self-sufficiency and self-consumption of the selected time range; energy per day of the last 14 days and today |
+
+Notes:
+
+- Grid power is positive for import and negative for feed-in. Powerwall power is positive while discharging and negative while charging.
+- The dashboard finds `<measurement>_load`, `_battery`, `_site`, `_solar` and `_percentage` for the measurement `Tesla` in any case. Adjust the queries if you set a different `measurement`.
+- One job and instance are shown at a time. The default instance is the hostname; set `victoriametrics.instance` to keep the history together when the reader moves to another host.
+- Energy is calculated from the power values with a resolution of one minute, not from the meter counters of the gateway, so it is an approximation. Gaps in the data count as no energy. A `Refresh` of more than 120 seconds leaves gaps.
+- Days in **Energy per day** are split at 00:00 UTC.
+
 ## Testing
 
 Run all tests (unit and Docker-backed) with:
